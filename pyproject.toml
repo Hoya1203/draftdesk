@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "draftdesk"
+version = "1.0.0"
+description = "Fearless-draft scouting and draft management for League of Legends coaches"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Juho Lee" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "playwright>=1.40"]
+
+[project.scripts]
+draftdesk = "draftdesk.cli:main"
+
+[tool.setuptools]
+packages = ["draftdesk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

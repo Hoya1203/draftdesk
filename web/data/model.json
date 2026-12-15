@@ -1,0 +1,38 @@
+{
+ "intercept": 0.42592150024564807,
+ "weights": {
+  "strength": 6.7143,
+  "synergy": 2.3778,
+  "counter": -0.5338,
+  "diversity": 1.8145,
+  "side": 0.1461
+ },
+ "metrics": {
+  "train": {
+   "games": 110,
+   "accuracy": 0.791,
+   "brier": 0.1432,
+   "logLoss": 0.445,
+   "baseline": 0.6
+  },
+  "holdout": {
+   "games": 40,
+   "accuracy": 0.85,
+   "brier": 0.1375,
+   "logLoss": 0.4453,
+   "baseline": 0.625
+  },
+  "features": [
+   "strength",
+   "synergy",
+   "counter",
+   "diversity",
+   "side"
+  ],
+  "split": {
+   "trainSeries": 30,
+   "holdoutSeries": 10
+  },
+  "synthetic": true
+ }
+}

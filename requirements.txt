@@ -1,0 +1,4 @@
+# Runtime dependencies: none (standard library only).
+# Development and verification:
+pytest>=8
+playwright>=1.40

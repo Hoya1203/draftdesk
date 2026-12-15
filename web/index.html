@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DraftDesk — fearless draft war room</title>
+<meta name="description" content="DraftDesk turns League of Legends telemetry into fearless-draft decisions: opponent tendencies, ban value priced across a series, and a live draft board." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/app.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2335e0a1'/><text x='50' y='68' font-size='54' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%2304140e'>DD</text></svg>" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">DD</span>
+    <div>
+      <h1>DraftDesk</h1>
+      <div class="tag">fearless draft war room</div>
+    </div>
+  </div>
+  <div class="series-controls">
+    <div class="field">
+      <label for="opponent">Opponent</label>
+      <select id="opponent"></select>
+    </div>
+    <div class="field">
+      <label for="format">Series</label>
+      <select id="format">
+        <option value="BO3">Bo3</option>
+        <option value="BO5">Bo5</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="mode">Fearless</label>
+      <select id="mode">
+        <option value="hard">Hard (bans + picks)</option>
+        <option value="soft">Soft (picks only)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="side">Our side</label>
+      <select id="side">
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Game</label>
+      <div class="mono" id="game-badge" style="padding:6px 9px;border:1px solid var(--line);border-radius:8px">G1</div>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button class="ghost" id="btn-reset" title="Start a new series">New series</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="active" data-tab="draft" role="tab">Draft board</button>
+  <button data-tab="scouting" role="tab">Scouting</button>
+  <button data-tab="brief" role="tab">Pre-match brief</button>
+  <span class="spacer"></span>
+  <a class="mono" href="tests/index.html" style="align-self:center;font-size:10px;color:var(--muted);text-decoration:none">engine tests →</a>
+</nav>
+
+<main>
+  <!-- ---------------------------------------------------------- draft -->
+  <section class="panel active" id="panel-draft">
+    <div class="draft-layout">
+      <div class="draft-main">
+        <div class="team-col" id="team-blue"></div>
+        <div class="pool-card" id="pool-card">
+          <div class="pool-head">
+            <div class="pool-stats" id="pool-stats"></div>
+            <div class="filters" id="role-filters"></div>
+          </div>
+          <div style="margin-bottom:8px">
+            <input type="search" id="search" placeholder="Search champion…" style="width:100%" />
+          </div>
+          <div class="pool-grid" id="pool-grid"></div>
+        </div>
+        <div class="team-col" id="team-red"></div>
+      </div>
+
+      <aside class="rail">
+        <div class="card">
+          <h3>Win probability <span class="mono" style="text-transform:none;letter-spacing:0" id="prob-model"></span></h3>
+          <div class="prob-value">
+            <span class="num" id="prob-num">—</span><span class="pct">%</span>
+            <span class="prob-delta" id="prob-delta"></span>
+          </div>
+          <div class="prob-bar"><span id="prob-fill" style="width:0%"></span></div>
+          <div class="prob-note" id="prob-note">Complete the draft to sharpen the estimate.</div>
+          <ul class="contrib" id="contrib"></ul>
+        </div>
+
+        <div class="card">
+          <h3 id="reco-title">Ban value</h3>
+          <div class="reco" id="reco"></div>
+          <p class="note" id="reco-note"></p>
+        </div>
+
+        <div class="card">
+          <h3>Series</h3>
+          <div class="actions">
+            <button class="us" id="btn-commit">Lock game &amp; start G<span id="next-game">2</span></button>
+            <button class="ghost" id="btn-undo">Undo</button>
+          </div>
+          <p class="note" id="series-note"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------- scouting -->
+  <section class="panel" id="panel-scouting">
+    <div class="scout-head">
+      <div>
+        <h2 class="scout-title" id="scout-name">—</h2>
+        <div class="note" id="scout-meta"></div>
+      </div>
+      <div class="stat-row" id="scout-stats"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>First rotation — what they reach for first</h3>
+        <div class="table-scroll"><table><tbody id="scout-rotation"></tbody></table></div>
+        <p class="note">Share of their games where the champion was one of their first three picks.</p>
+      </div>
+      <div class="card">
+        <h3>Pool under fearless pressure</h3>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Position</th><th class="num">Games</th><th class="num">Win rate</th><th class="num">Unique</th><th class="num">Comfort</th></tr></thead>
+          <tbody id="scout-pressure"></tbody>
+        </table></div>
+        <p class="note" id="scout-pressure-note"></p>
+      </div>
+      <div class="card">
+        <h3>Bans that cost them — measured on games where it happened</h3>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Champion</th><th class="num">n</th><th class="num">Won</th><th class="num">Else</th><th class="num">Δ</th><th>Conf.</th></tr></thead>
+          <tbody id="scout-bans"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Champion pool</h3>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Champion</th><th>Role</th><th class="num">Picks</th><th class="num">Pick %</th><th class="num">Banned</th><th class="num">Comfort</th></tr></thead>
+          <tbody id="scout-champs"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Macro signature</h3>
+        <div class="stat-row" id="scout-macro"></div>
+        <p class="note">Every figure links back to the games it was measured on — sample sizes are shown next to the number, never behind a tooltip.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- brief -->
+  <section class="panel" id="panel-brief">
+    <div class="brief-wrap">
+      <div>
+        <div class="brief" id="brief-body">Loading brief…</div>
+      </div>
+      <aside class="rail">
+        <div class="card">
+          <h3>Brief</h3>
+          <div class="actions">
+            <button class="us" id="btn-copy">Copy markdown</button>
+            <button class="ghost" id="btn-print">Print</button>
+          </div>
+          <p class="note">Generated by the Python pipeline (<span class="mono">python -m draftdesk.cli brief --opponent …</span>) from the same telemetry the board uses.</p>
+        </div>
+        <div class="card">
+          <h3>How the numbers are made</h3>
+          <p class="note">Tendencies are counted from the opponent's own games in the matching fearless position. Ban value rebuilds their most likely draft with the champion removed and scores both drafts with a logistic model trained on 150 games. Locked champions from earlier games are excluded automatically.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  DraftDesk · built for the Cloud9 x JetBrains “Sky’s The Limit” hackathon · category 2 (LoL macro scouting &amp; draft management).
+  Sample telemetry is synthetic; champion and team names appear as data only. ·
+  <a href="tests/index.html">run the engine tests</a>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
