@@ -42,7 +42,7 @@ a { color: var(--us); }
 .topbar {
   display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
   padding: 12px 20px; border-bottom: 1px solid var(--line);
-  background: rgba(7, 11, 17, .86); backdrop-filter: blur(8px);
+  background: #070b11;
   position: sticky; top: 0; z-index: 20;
 }
 
@@ -74,7 +74,7 @@ button.danger { border-color: rgba(255, 107, 129, .4); color: var(--them); }
 
 .tabs {
   display: flex; gap: 2px; padding: 0 20px; border-bottom: 1px solid var(--line);
-  background: rgba(9, 14, 20, .7); position: sticky; top: 55px; z-index: 19;
+  background: #0a1017; position: sticky; top: 55px; z-index: 19;
   overflow-x: auto;
 }
 .tabs button {
@@ -216,9 +216,9 @@ main { padding: 16px 20px 60px; max-width: 1480px; margin: 0 auto; }
 .stat .k { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .stat .v { font-family: var(--mono); font-size: 15px; }
 
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 12px; }
 .table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 td, th { white-space: nowrap; }
 td:first-child, th:first-child { white-space: normal; }
 th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line-soft); }

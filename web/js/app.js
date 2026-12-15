@@ -563,6 +563,7 @@ function markdown(text) {
 
 /* ---------------------------------------------------------------- misc */
 function switchTab(tab) {
+  window.scrollTo({ top: 0, behavior: 'instant' });
   document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${tab}`));
   if (tab === 'brief') renderBrief();

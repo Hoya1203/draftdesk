@@ -17,6 +17,12 @@ series:
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, category 2
 (LoL macro scouting & draft management).
 
+![Draft board](docs/screens/board.png)
+
+| Scouting | Pre-match brief |
+| --- | --- |
+| ![Scouting](docs/screens/scouting.png) | ![Brief](docs/screens/brief.png) |
+
 ---
 
 ## Quickstart
